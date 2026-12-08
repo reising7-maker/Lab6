@@ -68,7 +68,7 @@ void Reset(int& binary, int& decimal, int& badDigit, int& reading, int& binaryCo
 
 int main()//--------------------------------------------------------------------------------------------------------------------------------------
 {
-    // Creates an input file stream
+    // Declares the input file stream
     ifstream infile;
 
     // Opens the Binary file
@@ -90,14 +90,14 @@ int main()//--------------------------------------------------------------------
 }
 
 
-//Displays the column headings
+// Displays the column headings
 void Heading()//---------------------------------------------------------------------------------------------------------------------------------
 {
     cout << "Binary              Decimal" << endl;
 }
 
 
-//Reads the file one character at a time
+// Reads the file one character at a time
 void ReadFile(ifstream& infile)//-----------------------------------------------------------------------------------------------------------------
 {
     // Creates variables
@@ -119,7 +119,7 @@ void ReadFile(ifstream& infile)//-----------------------------------------------
 }
 
 
-//Determines what to do with each character
+// Determines what to do with each character
 void ProcessDigit(char digit, int& binary, int& decimal, int& badDigit, int& reading, int& binaryCount)//---------------------------------------
 {
     // Checks if it reached the end of the line
@@ -139,29 +139,27 @@ void ProcessDigit(char digit, int& binary, int& decimal, int& badDigit, int& rea
     {
         reading = 1;
 
-        // Only converts the number if no invalid character was found
-        if (badDigit == 0)
-        {
-            Convert(digit, binary, decimal, binaryCount);
-        }
+        // Converts the number
+        Convert(digit, binary, decimal, binaryCount);        
     }
     // Handles any character that isn't allowed
     else
     {
+        // Sets it to reading if there is any letter and makes it a bad digit
         reading = 1;
         badDigit = 1;
     }
 }
 
 
-//Converts a valid binary digit into decimal
+// Converts a valid binary digit into decimal
 void Convert(char digit, int& binary, int& decimal, int& binaryCount)//---------------------------------------------------------------------
 {
-    // Counts how many binary digits are in the number
+    // Counts how many binary digits are in the number for spaces
     binaryCount++;
 
-    // Adds the new digit to the original binary number
-    binary = (binary * 10) + (digit - '0');
+    // Adds the new digit to the original binary number.
+    binary = (binary * 10) + (digit - '0'); //Subtracting the character 0 so it turns into the integer 0 or 1
 
     // Doubles the decimal value and adds 1
     if (digit == '1')
@@ -179,27 +177,24 @@ void Convert(char digit, int& binary, int& decimal, int& binaryCount)//---------
 //Displays the binary number and its decimal equivalent
 void Print(int binary, int decimal, int badDigit, int reading, int binaryCount)//----------------------------------------------------------
 {
-    // Checks if a number was entered
-    if (reading == 1)
+    // Checks if the number contained an invalid character
+    if (badDigit == 1)
     {
-        // Checks if the number contained an invalid character
-        if (badDigit == 1)
-        {
-            cout << "Bad digit on input" << endl;
-        }
-        else
-        {
-            cout << binary;
-
-            // Adjusts the spaces based on the number of binary digits
-            for (int i = 0; i < 20 - binaryCount; i++) //i represents spaces between so if there are more digits there are less spaces.
-            {
-                cout << " ";
-            }
-
-            cout << decimal << endl;
-        }
+        cout << "Bad digit on input" << endl;
     }
+    else
+    {
+        cout << binary;
+  
+        // Adjusts the spaces based on the number of binary digits
+        for (int i = 0; i < 20 - binaryCount; i++) //i represents spaces between so if there are more digits there are less spaces.
+        {
+            cout << " ";
+        }
+  
+        cout << decimal << endl;
+    }
+    
 }
 
 
