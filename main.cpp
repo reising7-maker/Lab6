@@ -140,7 +140,13 @@ void ProcessDigit(char digit, int& binary, int& decimal, int& badDigit, int& rea
         reading = 1;
 
         // Converts the number
-        Convert(digit, binary, decimal, binaryCount);        
+        /*Changed after interview. Originally didnt use if statement for if
+        there was a bad number before it (made calculations longer).
+        Now it doesnt calculate the rest if there was a bad number before it.*/
+        if (badDigit != 1)
+        {
+            Convert(digit, binary, decimal, binaryCount);
+        }
     }
     // Handles any character that isn't allowed
     else
